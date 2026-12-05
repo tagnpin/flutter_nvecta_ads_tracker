@@ -5,8 +5,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/tagnpin/nvecta-ios-sdk.git",
       "state" : {
-        "revision" : "d7933ce1e6b8e38a48b62efb06306f9618155f65",
-        "version" : "1.0.6"
+        "revision" : "00f60c77aaf783a86ad41b459704e904d43b4cf5",
+        "version" : "1.0.9"
       }
     }
   ],

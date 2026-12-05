@@ -1,5 +1,11 @@
 # Changelog
 
+### Version 1.0.2 _(December 05, 2026)_
+
+- Fixed the minimum Dart version requirement to 3.8.0.
+- Fixed duplicate responses to App Tracking Transparency requests on iOS.
+- Added a fallback for future authorization statuses.
+
 ### Version 1.0.1 _(November 26, 2026)_
 
 ---
