@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-import 'dart:async';
-
 import 'package:flutter_nvecta_ads_tracker/flutter_nvecta_ads_tracker.dart';
 
 void main() {
@@ -15,44 +13,62 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp> {
-  @override
-  void initState() {
-    super.initState();
-    initPlatformState();
-  }
+  bool _isRequesting = false;
+  String? _statusMessage;
 
-  // Platform messages are asynchronous, so we initialize in an async method.
-  Future<void> initPlatformState() async {
-    // String platformVersion;
-    // Platform messages may fail, so we use a try/catch PlatformException.
-    // We also handle the message potentially returning null.
+  Future<void> _requestTrackingAuthorization() async {
+    if (_isRequesting) return;
 
+    setState(() {
+      _isRequesting = true;
+      _statusMessage = null;
+    });
+
+    String message;
     try {
-      NvectaAdsTracker.shared.requestTrackingAuthorization().then((
-        nvAuthStatusData,
-      ) {
-        debugPrint(
-          'NvectaAdsTracker requestTrackingAuthorization: $nvAuthStatusData',
-        );
-      });
-    } catch (e) {
-      debugPrint(
-        'Failed to call requestTrackingAuthorization() with error = $e',
-      );
+      final status = await NvectaAdsTracker.shared
+          .requestTrackingAuthorization();
+      message = 'Tracking status: $status';
+    } catch (error) {
+      debugPrint('Failed to request tracking authorization: $error');
+      message = 'Unable to request tracking authorization.';
     }
 
-    // If the widget was removed from the tree while the asynchronous platform
-    // message was in flight, we want to discard the reply rather than calling
-    // setState to update our non-existent appearance.
     if (!mounted) return;
+
+    setState(() {
+      _isRequesting = false;
+      _statusMessage = message;
+    });
   }
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       home: Scaffold(
-        appBar: AppBar(title: const Text('Plugin example app')),
-        body: Center(child: Text('NVECTA Ads tracker example app.')),
+        appBar: AppBar(title: const Text('NVECTA Ads Tracker')),
+        body: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                FilledButton(
+                  onPressed: _isRequesting
+                      ? null
+                      : _requestTrackingAuthorization,
+                  child: Text(
+                    _isRequesting
+                        ? 'Requesting…'
+                        : 'Request tracking authorization',
+                  ),
+                ),
+                if (_statusMessage case final message?)
+                  Text(message, textAlign: TextAlign.center),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }
