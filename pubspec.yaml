@@ -1,5 +1,5 @@
 name: flutter_nvecta_ads_tracker
-version: 1.0.1
+version: 1.0.2
 description: >
   Flutter plugin for integrating NVECTAAdTrackingSDK and managing
   App Tracking Transparency (ATT) authorization and IDFA tracking
@@ -15,7 +15,7 @@ topics:
   - flutter-plugin
 
 environment:
-  sdk: ^3.11.1
+  sdk: ^3.8.0
   flutter: ">=3.3.0"
 
 dependencies:

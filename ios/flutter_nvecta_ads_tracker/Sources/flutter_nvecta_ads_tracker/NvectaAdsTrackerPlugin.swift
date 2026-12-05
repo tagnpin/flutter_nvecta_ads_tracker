@@ -6,7 +6,7 @@ import NVECTAAdTrackingSDK
 public final class NvectaAdsTrackerPlugin: NSObject, FlutterPlugin {
     
     private static let kNVLogTag = "[Flutter-NVECTAAdsTracker]"
-    private static let kNVAdsTrackerPluginVersion = "1.0.0"
+    private static let kNVAdsTrackerPluginVersion = "1.0.2"
     
     @objc public static let shared = NvectaAdsTrackerPlugin()
     
@@ -29,7 +29,6 @@ public final class NvectaAdsTrackerPlugin: NSObject, FlutterPlugin {
             result(nil)
         case "requestTrackingAuthorization":
             requestTrackingAuthorization(result: result)
-            result(nil)
         default:
             result(FlutterMethodNotImplemented)
         }
@@ -76,6 +75,8 @@ public final class NvectaAdsTrackerPlugin: NSObject, FlutterPlugin {
             return "authorized"
         case .unsupported:
             return "unsupported"
+        @unknown default:
+            return "unknown"
         }
     }
 }
